@@ -21,5 +21,9 @@ jobs:
         run: |
           arduino-cli core update-index
           arduino-cli core install esp32:esp32
+      - name: Prepare Arduino sketch directory
+        run: |
+          mkdir -p PHANTOM_OS
+          cp PHANTOM_OS.ino PHANTOM_OS/PHANTOM_OS.ino
       - name: Compile ESP32-S3 firmware
-        run: arduino-cli compile --fqbn esp32:esp32:esp32s3 --warnings all PHANTOM_OS.ino
+        run: arduino-cli compile --fqbn esp32:esp32:esp32s3 --warnings all PHANTOM_OS
